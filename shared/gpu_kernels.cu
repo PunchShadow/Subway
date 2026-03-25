@@ -91,17 +91,17 @@ __global__ void cc_kernel(unsigned int numNodes,
 		//unsigned int finalDist;
 		
 		for(unsigned int i=thisFrom; i<thisTo; i++)
-		{	
-			//finalDist = sourceWeight + edgeList[i].w8;
-			if(sourceWeight < dist[edgeList[i].end])
+		{
+			unsigned int destWeight = dist[edgeList[i].end];
+			if(sourceWeight < destWeight)
 			{
 				atomicMin(&dist[edgeList[i].end] , sourceWeight);
-
-				//*finished = false;
-				
-				//label1[edgeList[i].end] = true;
-
 				label2[edgeList[i].end] = true;
+			}
+			else if(destWeight < sourceWeight)
+			{
+				atomicMin(&dist[id], destWeight);
+				label2[id] = true;
 			}
 		}
 	}
@@ -439,17 +439,19 @@ __global__ void cc_async(unsigned int numNodes,
 		//unsigned int finalDist;
 		
 		for(unsigned int i=thisFrom; i<thisTo; i++)
-		{	
-			//finalDist = sourceWeight + edgeList[i].w8;
-			if(sourceWeight < dist[edgeList[i].end])
+		{
+			unsigned int destWeight = dist[edgeList[i].end];
+			if(sourceWeight < destWeight)
 			{
 				atomicMin(&dist[edgeList[i].end] , sourceWeight);
-
 				*finished = false;
-				
-				//label1[edgeList[i].end] = true;
-
 				label2[edgeList[i].end] = true;
+			}
+			else if(destWeight < sourceWeight)
+			{
+				atomicMin(&dist[id], destWeight);
+				*finished = false;
+				label2[id] = true;
 			}
 		}
 	}
