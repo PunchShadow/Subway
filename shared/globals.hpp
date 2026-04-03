@@ -20,7 +20,8 @@
 #include <chrono>
 #include <stdexcept>
 #include <iostream>
-#include <sstream> 
+#include <sstream>
+#include <cstdint>
 
 using namespace std;
 
@@ -31,22 +32,22 @@ typedef unsigned long long ull;
 
 
 struct OutEdge{
-    uint end;
+    uint64_t end;
 };
 
 struct OutEdgeWeighted{
-    uint end;
+    uint64_t end;
     uint w8;
 };
 
 struct Edge{
-	uint source;
-    uint end;
+	uint64_t source;
+    uint64_t end;
 };
 
 struct EdgeWeighted{
-	uint source;
-    uint end;
+	uint64_t source;
+    uint64_t end;
     uint w8;
 };
 

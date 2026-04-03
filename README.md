@@ -9,7 +9,7 @@ To compile Subway, just run make in the root directory. The only requrements are
 
 #### Input graph formats
 
-Subway accepts edge-list (.el), SNAP edge-list (.txt), and weighted edge-list (.wel) graph formats, as well as the binary serialized pre-built CSR graph representation (.bcsr and .bwcsr). `.el` files may include an optional third column for `edge_weight`; when present, the converter will emit `.bwcsr`. It is highly recommended to convert edge-list format graph files to the binary format (using tools/converter). Reading binary formats is faster and more space efficient.
+Subway accepts edge-list (.el), SNAP edge-list (.txt), and weighted edge-list (.wel) graph formats, as well as the binary serialized pre-built CSR graph representation (.bcsr, .bwcsr, .bcsr64, and .bwcsr64). `.el` files may include an optional third column for `edge_weight`; when present, the converter will emit a weighted binary graph. It is highly recommended to convert edge-list format graph files to the binary format (using tools/converter). Reading binary formats is faster and more space efficient.
 
 Subway is sensitive to graph file extension. A weighted edge-list graph file has to end with .wel, and a SNAP edge-list file has to end with .txt. Comment/header lines beginning with `#` or `%` are ignored for edge-list inputs. The followings are two graph file examples.
 
@@ -52,9 +52,10 @@ To convert these graph files to the binary format, run the following commands in
 tools/converter path_to_Graph.el
 tools/converter path_to_Graph.txt
 tools/converter path_to_Graph.wel
+tools/converter path_to_Graph.el --format 64
 ```
 
-The first command converts Graph.el to the binary CSR format and generates a binary graph file with .bcsr extension under the same directory as the original file. The second command converts Graph.wel to a weighted binary graph file with .bwcsr extension.
+The default output format is 32-bit and generates `.bcsr` or `.bwcsr`. Passing `--format 64` generates `.bcsr64` or `.bwcsr64`.
 
 #### Running applications in Subway
 The applications take a graph as input as well as some optional arguments. For example:
@@ -64,7 +65,7 @@ $ ./sssp-async --input path-to-input-graph
 $ ./sssp-async --input path-to-input-graph --source 10
 ```
 
-For applications that run on weighted graphs, like SSSP, the input should be weighted (`.bwcsr` or `.wel`) to preserve edge weights. Applications that run on unweighted graphs (BFS/CC/PageRank) can read `.bwcsr` as well; the loader ignores weights and treats it as an unweighted graph.
+For applications that run on weighted graphs, like SSSP, the input should be weighted (`.bwcsr`, `.bwcsr64`, or `.wel`) to preserve edge weights. Applications that run on unweighted graphs (BFS/CC/PageRank) can read `.bwcsr` and `.bwcsr64` as well; the loader ignores weights and treats them as unweighted graphs.
 
 #### Publications:
 

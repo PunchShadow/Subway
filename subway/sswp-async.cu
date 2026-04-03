@@ -28,7 +28,7 @@ int main(int argc, char** argv)
 	//for(unsigned int i=0; i<100; i++)
 	//	cout << graph.edgeList[i].end << " " << graph.edgeList[i].w8;
 	
-	for(unsigned int i=0; i<graph.num_nodes; i++)
+	for(uint64_t i=0; i<graph.num_nodes; i++)
 	{
 		graph.value[i] = 0;
 		graph.label1[i] = true;
@@ -38,7 +38,7 @@ int main(int argc, char** argv)
 	//graph.label[arguments.sourceNode] = true;
 
 
-	gpuErrorcheck(cudaMemcpy(graph.d_outDegree, graph.outDegree, graph.num_nodes * sizeof(unsigned int), cudaMemcpyHostToDevice));
+	gpuErrorcheck(cudaMemcpy(graph.d_outDegree, graph.outDegree, graph.num_nodes * sizeof(uint64_t), cudaMemcpyHostToDevice));
 	gpuErrorcheck(cudaMemcpy(graph.d_value, graph.value, graph.num_nodes * sizeof(unsigned int), cudaMemcpyHostToDevice));
 	gpuErrorcheck(cudaMemcpy(graph.d_label1, graph.label1, graph.num_nodes * sizeof(bool), cudaMemcpyHostToDevice));
 	gpuErrorcheck(cudaMemcpy(graph.d_label2, graph.label2, graph.num_nodes * sizeof(bool), cudaMemcpyHostToDevice));
@@ -49,7 +49,7 @@ int main(int argc, char** argv)
 	
 	subgen.generate(graph, subgraph);
 	
-	for(unsigned int i=0; i<graph.num_nodes; i++)
+	for(uint64_t i=0; i<graph.num_nodes; i++)
 	{
 		graph.label1[i] = false;
 	}
@@ -117,9 +117,9 @@ int main(int argc, char** argv)
 	float runtime = timer.Finish();
 	cout << "Processing finished in " << runtime/1000 << " (s).\n";
 	
-	gpuErrorcheck(cudaMemcpy(graph.value, graph.d_value, graph.num_nodes*sizeof(uint), cudaMemcpyDeviceToHost));
-	
-	utilities::PrintResults(graph.value, min(30, graph.num_nodes));
+	gpuErrorcheck(cudaMemcpy(graph.value, graph.d_value, graph.num_nodes*sizeof(unsigned int), cudaMemcpyDeviceToHost));
+
+	utilities::PrintResults(graph.value, min((uint64_t)30, graph.num_nodes));
 			
 	if(arguments.hasOutput)
 		utilities::SaveResults(arguments.output, graph.value, graph.num_nodes);

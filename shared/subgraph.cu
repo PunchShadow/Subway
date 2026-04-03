@@ -11,17 +11,17 @@ const ull kMinDeviceHeadroomBytes = 512ULL * 1024ULL * 1024ULL;
 }
 
 template <class E>
-Subgraph<E>::Subgraph(uint num_nodes, uint num_edges)
+Subgraph<E>::Subgraph(uint64_t num_nodes, uint64_t num_edges)
 {
 	this->num_nodes = num_nodes;
 	this->num_edges = num_edges;
-	
-	gpuErrorcheck(cudaMallocHost(&activeNodes, num_nodes * sizeof(uint)));
-	gpuErrorcheck(cudaMallocHost(&activeNodesPointer, (num_nodes+1) * sizeof(uint)));
+
+	gpuErrorcheck(cudaMallocHost(&activeNodes, num_nodes * sizeof(uint64_t)));
+	gpuErrorcheck(cudaMallocHost(&activeNodesPointer, (num_nodes+1) * sizeof(uint64_t)));
 	gpuErrorcheck(cudaMallocHost(&activeEdgeList, num_edges * sizeof(E)));
-	
-	gpuErrorcheck(cudaMalloc(&d_activeNodes, num_nodes * sizeof(unsigned int)));
-	gpuErrorcheck(cudaMalloc(&d_activeNodesPointer, (num_nodes+1) * sizeof(unsigned int)));
+
+	gpuErrorcheck(cudaMalloc(&d_activeNodes, num_nodes * sizeof(uint64_t)));
+	gpuErrorcheck(cudaMalloc(&d_activeNodesPointer, (num_nodes+1) * sizeof(uint64_t)));
 
 	size_t freeMemBytes = 0;
 	size_t totalMemBytes = 0;

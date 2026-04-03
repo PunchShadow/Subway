@@ -12,12 +12,12 @@ private:
 
 public:
 	uint numPartitions;
-	vector<uint> fromNode;
-	vector<uint> fromEdge;
-	vector<uint> partitionNodeSize;
-	vector<uint> partitionEdgeSize;
+	vector<uint64_t> fromNode;
+	vector<uint64_t> fromEdge;
+	vector<uint64_t> partitionNodeSize;
+	vector<uint64_t> partitionEdgeSize;
 	Partitioner();
-    void partition(Subgraph<E> &subgraph, uint numActiveNodes);
+    void partition(Subgraph<E> &subgraph, uint64_t numActiveNodes);
     void reset();
 };
 

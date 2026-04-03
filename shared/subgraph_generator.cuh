@@ -15,14 +15,14 @@ class SubgraphGenerator
 private:
 
 public:
-	unsigned int *activeNodesLabeling;
-	unsigned int *activeNodesDegree;
-	unsigned int *prefixLabeling;
-	unsigned int *prefixSumDegrees;
-	unsigned int *d_activeNodesLabeling;
-	unsigned int *d_activeNodesDegree;
-	unsigned int *d_prefixLabeling;
-	unsigned int *d_prefixSumDegrees;
+	uint64_t *activeNodesLabeling;
+	uint64_t *activeNodesDegree;
+	uint64_t *prefixLabeling;
+	uint64_t *prefixSumDegrees;
+	uint64_t *d_activeNodesLabeling;
+	uint64_t *d_activeNodesDegree;
+	uint64_t *d_prefixLabeling;
+	uint64_t *d_prefixSumDegrees;
 	SubgraphGenerator(Graph<E> &graph);
 	SubgraphGenerator(GraphPR<E> &graph);
 	void generate(Graph<E> &graph, Subgraph<E> &subgraph);

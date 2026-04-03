@@ -9,15 +9,15 @@ Partitioner<E>::Partitioner()
 }
 
 template <class E>
-void Partitioner<E>::partition(Subgraph<E> &subgraph, uint numActiveNodes)
+void Partitioner<E>::partition(Subgraph<E> &subgraph, uint64_t numActiveNodes)
 {
 	reset();
-	
-	unsigned int from, to;
-	unsigned int left, right, mid;
-	unsigned int partitionSize;
-	unsigned int numNodesInPartition;
-	unsigned int numPartitionedEdges;
+
+	uint64_t from, to;
+	uint64_t left, right, mid;
+	uint64_t partitionSize;
+	uint64_t numNodesInPartition;
+	uint64_t numPartitionedEdges;
 	bool foundTo;
 	unsigned int accurCount;
 	

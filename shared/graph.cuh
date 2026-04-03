@@ -13,22 +13,22 @@ public:
 	string graphFilePath;
 	bool isWeighted;
 	bool isLarge;
-	uint num_nodes;
-	uint num_edges;
-	uint *nodePointer;
+	uint64_t num_nodes;
+	uint64_t num_edges;
+	uint64_t *nodePointer;
 	E *edgeList;
-	uint *outDegree;
+	uint64_t *outDegree;
 	bool *label1;
 	bool *label2;
 	uint *value;
-	uint *d_outDegree;
+	uint64_t *d_outDegree;
 	uint *d_value;
 	bool *d_label1;
 	bool *d_label2;
 	string graphFormat;
     Graph(string graphFilePath, bool isWeighted);
     string GetFileExtension(string fileName);
-    void AssignW8(uint w8, uint index);
+    void AssignW8(uint64_t w8, uint64_t index);
     void ReadGraph();
 };
 
@@ -41,24 +41,23 @@ public:
 	string graphFilePath;
 	bool isWeighted;
 	bool isLarge;
-	uint num_nodes;
-	uint num_edges;
-	uint *nodePointer;
+	uint64_t num_nodes;
+	uint64_t num_edges;
+	uint64_t *nodePointer;
 	E *edgeList;
-	uint *outDegree;
+	uint64_t *outDegree;
 	float *value;
 	float *delta;
-	uint *d_outDegree;
+	uint64_t *d_outDegree;
 	float *d_value;
 	float *d_delta;
 	string graphFormat;
     GraphPR(string graphFilePath, bool isWeighted);
     string GetFileExtension(string fileName);
-    void AssignW8(uint w8, uint index);
+    void AssignW8(uint64_t w8, uint64_t index);
     void ReadGraph();
 };
 
 #endif	//	GRAPH_CUH
-
 
 
