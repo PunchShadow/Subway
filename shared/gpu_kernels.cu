@@ -90,6 +90,9 @@ __global__ void cc_kernel(unsigned int numNodes,
 
 		//unsigned int finalDist;
 
+		// Push-only CC (Thievory/HyTGraph-style): only propagate src's
+		// smaller label to dst. The previous SV-style pull-back branch
+		// (else-if: update self with destWeight) is removed.
 		for(uint64_t i=thisFrom; i<thisTo; i++)
 		{
 			unsigned int destWeight = dist[edgeList[i].end];
@@ -97,11 +100,6 @@ __global__ void cc_kernel(unsigned int numNodes,
 			{
 				atomicMin(&dist[edgeList[i].end] , sourceWeight);
 				label2[edgeList[i].end] = true;
-			}
-			else if(destWeight < sourceWeight)
-			{
-				atomicMin(&dist[id], destWeight);
-				label2[id] = true;
 			}
 		}
 	}
@@ -438,6 +436,7 @@ __global__ void cc_async(unsigned int numNodes,
 
 		//unsigned int finalDist;
 
+		// Push-only CC: only propagate src's smaller label to dst.
 		for(uint64_t i=thisFrom; i<thisTo; i++)
 		{
 			unsigned int destWeight = dist[edgeList[i].end];
@@ -446,12 +445,6 @@ __global__ void cc_async(unsigned int numNodes,
 				atomicMin(&dist[edgeList[i].end] , sourceWeight);
 				*finished = false;
 				label2[edgeList[i].end] = true;
-			}
-			else if(destWeight < sourceWeight)
-			{
-				atomicMin(&dist[id], destWeight);
-				*finished = false;
-				label2[id] = true;
 			}
 		}
 	}
